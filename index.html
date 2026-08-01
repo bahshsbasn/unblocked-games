@@ -1,146 +1,419 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>eGames OS</title>
+    <title>ORBIT OS</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/boot.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/taskbar.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div id="boot-screen">
+<canvas id="stars"></canvas>
 
-    <pre id="logo">
+<!-- ========================= -->
+<!-- BIOS -->
+<!-- ========================= -->
 
-███████╗ ██████╗  █████╗ ███╗   ███╗███████╗███████╗
-██╔════╝██╔════╝ ██╔══██╗████╗ ████║██╔════╝██╔════╝
-█████╗  ██║  ███╗███████║██╔████╔██║█████╗  ███████╗
-██╔══╝  ██║   ██║██╔══██║██║╚██╔╝██║██╔══╝  ╚════██║
-███████╗╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗███████║
-╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝╚══════╝
+<div id="bios">
 
-OPERATING SYSTEM
-Version 1.0
-    </pre>
+<pre id="biosText">
 
-    <div id="boot-text"></div>
+ORBIT BIOS v1.0
+
+Checking Memory...............OK
+
+Checking Graphics............OK
+
+Checking Audio...............OK
+
+Checking Storage.............OK
+
+Initializing ORBIT Kernel...
+
+</pre>
+
+<div id="bootBar">
+
+<div id="bootFill"></div>
 
 </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- BOOT -->
+<!-- ========================= -->
+
+<div id="bootScreen">
+
+<div id="bootLogo">
+
+<h1>ORBIT OS</h1>
+
+<p>Version 0.1 Alpha</p>
+
+</div>
+
+<div id="bootConsole"></div>
+
+</div>
+
+<!-- ========================= -->
+<!-- DESKTOP -->
+<!-- ========================= -->
 
 <div id="desktop">
 
-<header>
+<header id="topbar">
 
 <div class="logo">
-EGAMES OS
+
+ORBIT OS
+
+</div>
+
+<div class="status">
+
+ONLINE
+
 </div>
 
 <div id="clock">
+
 00:00:00
+
 </div>
 
 </header>
 
-<div id="main">
+<div id="desktopArea">
 
-<section id="terminal">
+<!-- TERMINAL -->
 
-<div class="window-title">
-TERMINAL
+<div class="window" id="terminalWindow">
+
+<div class="titlebar">
+
+<div class="title">
+
+Terminal
+
 </div>
 
-<div id="terminal-output"></div>
+<div class="buttons">
 
-</section>
+<span></span>
 
-<section id="explorer">
+<span></span>
 
-<div class="window-title">
-GAME EXPLORER
+<span></span>
+
 </div>
 
-<ul>
+</div>
 
-<li>📁 Arcade</li>
+<div class="content">
 
-<li class="game">Snake.exe</li>
+<div id="terminalOutput"></div>
 
-<li class="game">2048.exe</li>
+<div id="terminalInput">
 
-<li class="game">Tetris.exe</li>
+<span>&gt;</span>
 
-<li class="game">Doom.exe</li>
+<input
+id="terminalCommand"
+autocomplete="off">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EXPLORER -->
+
+<div class="window" id="explorerWindow">
+
+<div class="titlebar">
+
+<div class="title">
+
+Explorer
+
+</div>
+
+<div class="buttons">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<ul class="fileList">
+
+<li>📁 Apps</li>
+
+<li>📁 Games</li>
+
+<li>📁 Documents</li>
+
+<li>📁 Wallpapers</li>
+
+<li>📁 System</li>
+
+<li>⚙ Settings</li>
 
 </ul>
 
-</section>
-
-<section id="system">
-
-<div class="window-title">
-SYSTEM
 </div>
-
-<div class="bar">
-CPU
-<div class="fill cpu"></div>
-</div>
-
-<div class="bar">
-RAM
-<div class="fill ram"></div>
-</div>
-
-<div class="bar">
-DISK
-<div class="fill disk"></div>
-</div>
-
-<div id="stats">
-
-<p>Temp : 41°C</p>
-
-<p>FPS : 60</p>
-
-<p>Ping : 22ms</p>
 
 </div>
 
-</section>
+<!-- SYSTEM -->
 
-<section id="network">
+<div class="window" id="systemWindow">
 
-<div class="window-title">
-NETWORK
+<div class="titlebar">
+
+<div class="title">
+
+System Monitor
+
 </div>
 
-<p>Status : ONLINE</p>
+<div class="buttons">
 
-<p>Upload : 4.2 MB/s</p>
+<span></span>
 
-<p>Download : 18.7 MB/s</p>
+<span></span>
 
-<p>IP : 127.0.0.1</p>
-
-</section>
-
-<section id="logs">
-
-<div class="window-title">
-SYSTEM LOGS
-</div>
-
-<div id="log-output"></div>
-
-</section>
+<span></span>
 
 </div>
 
 </div>
 
-<script src="script.js"></script>
+<div class="content">
+
+<canvas id="cpuGraph"></canvas>
+
+<canvas id="ramGraph"></canvas>
+
+<canvas id="netGraph"></canvas>
+
+</div>
+
+</div>
+<!-- ========================= -->
+<!-- TASKBAR -->
+<!-- ========================= -->
+
+</div>
+
+<footer id="taskbar">
+
+<div id="startButton">
+
+ORBIT
+
+</div>
+
+<div id="taskApps">
+
+<div class="taskApp active">
+
+Terminal
+
+</div>
+
+<div class="taskApp active">
+
+Explorer
+
+</div>
+
+<div class="taskApp active">
+
+Monitor
+
+</div>
+
+</div>
+
+<div id="taskClock">
+
+00:00
+
+</div>
+
+</footer>
+
+</div>
+
+<!-- ========================= -->
+<!-- START MENU -->
+<!-- ========================= -->
+
+<div id="startMenu">
+
+<h2>
+
+ORBIT OS
+
+</h2>
+
+<div class="menuSection">
+
+<h3>Applications</h3>
+
+<button class="menuButton" data-app="terminal">
+⌨ Terminal
+</button>
+
+<button class="menuButton" data-app="explorer">
+📁 Explorer
+</button>
+
+<button class="menuButton" data-app="monitor">
+📊 System Monitor
+</button>
+
+<button class="menuButton" data-app="settings">
+⚙ Settings
+</button>
+
+</div>
+
+<div class="menuSection">
+
+<h3>Power</h3>
+
+<button class="menuButton">
+
+Restart
+
+</button>
+
+<button class="menuButton">
+
+Shutdown
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- NOTIFICATIONS -->
+<!-- ========================= -->
+
+<div id="notificationArea">
+
+</div>
+
+<!-- ========================= -->
+<!-- SETTINGS WINDOW -->
+<!-- ========================= -->
+
+<div class="window hidden" id="settingsWindow">
+
+<div class="titlebar">
+
+<div class="title">
+
+Settings
+
+</div>
+
+<div class="buttons">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<h2>Theme</h2>
+
+<button class="themeButton" data-theme="green">
+
+Matrix Green
+
+</button>
+
+<button class="themeButton" data-theme="blue">
+
+Ice Blue
+
+</button>
+
+<button class="themeButton" data-theme="purple">
+
+Neon Purple
+
+</button>
+
+<button class="themeButton" data-theme="amber">
+
+Amber
+
+</button>
+
+<button class="themeButton" data-theme="red">
+
+Red Alert
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- LOADING OVERLAY -->
+<!-- ========================= -->
+
+<div id="loadingOverlay">
+
+<div class="spinner"></div>
+
+<p>Loading ORBIT OS...</p>
+
+</div>
+
+<!-- ========================= -->
+<!-- SCRIPTS -->
+<!-- ========================= -->
+
+<script src="js/boot.js"></script>
+
+<script src="js/windows.js"></script>
+
+<script src="js/desktop.js"></script>
 
 </body>
+
 </html>
